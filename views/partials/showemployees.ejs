@@ -1,0 +1,26 @@
+<% for (var i=0; i<employees.length; i++) {%>
+
+<tr> 
+                <td><%= i+1 %></td>
+                <td><%= employees[i].name %></td>
+                <td><%= employees[i].gender %></td>
+                <td><%= employees[i].email %></td>
+                <td><%= employees[i].status %></td>
+                <td><img src="/uploads/<%= employees[i].profileImage %>" alt="Not Available" style="width: 50px;"/></td>
+                <td style="text-align: center;">
+                  <a href="/updateEmployee?id=<%= employees[i]._id%>"
+                  class="btn border-shadow update">
+                    <span class="text-gradient"
+                    style="color: blue;">
+                    <i class="fas fa-pencil-alt"></i> Update
+                  </span>
+                  </a>
+                  <a class="btn border-shadow delete" data-id = <%= employees[i]._id %>>
+                    <span class="text-gradient"
+                    style="color:orangered;">
+                    <i class="fas fa-times"></i> Remove
+                  </span>
+                  </a>
+                </td>
+            </tr>
+            <% } %>

@@ -1,0 +1,30 @@
+    <script src="https://code.jquery.com/jquery-3.7.1.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <script>
+      $(document).ready(function(){
+        if(window.location.pathname == "/employeeDashboard"){
+          //alert("Yes")
+          $ondelete = $("a.delete")
+
+          $ondelete.click(function(){
+            //alert("mymy")
+            var id = $(this).attr("data-id")
+
+            var request = {
+              "url" : `http://localhost:3000/api/employees/${id}`,
+              "method" : "DELETE"
+            }
+
+            if(confirm("Do you really want to delete this record?")){
+              $.ajax(request).done(function(response){
+                alert("Employee Deleted successfully")
+                location.reload()
+              })
+            }
+          })
+        }
+      })
+    </script>
+  </body>
+</html>

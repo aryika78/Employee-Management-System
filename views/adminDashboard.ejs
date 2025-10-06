@@ -1,0 +1,63 @@
+<%- include('./partials/header.ejs') %>
+<style>
+  body.light {background-color: bisque; color: navy;}
+  body.dark {background-color: darkslateblue; color: beige;}
+  .welcome {color: greenyellow; font-size: 25px;}
+</style>
+
+<% if (welcomeMsg) { %>
+  <div class="welcome"> <%= welcomeMsg %> </div>
+<% } %>
+<!-- <p> <%= theme %> </p> -->
+<body class="<%= theme %>">
+<div class="alert alert-info" role="alert">
+  <h1>
+    <span style="color: darkblue;">
+        <i class="fa-solid fa-users"></i>
+    </span>
+     Manage Admin Dashboard
+  <span style="margin-left: 500px;">
+    <a href="/logout">Logout<i class="fas fa-sign-out"></i></a>
+  </span>
+  </h1>
+</div>
+
+<div class="container">
+    <div class="row">
+        <table id="adminDash" class="display">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Profile Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Aryika Patni</td>
+                <td>patniaryika@gmail.com</td>
+                <td>
+                    <img src="/uploads/1753447063607-9700_4_04.jpg" alt="Not Available" style="width: 50px;"/>
+                </td>
+                <td>update</td>
+            </tr>
+            </tbody>
+    </table>
+    </div>
+</div>
+
+<br><br><br>
+<div class="alert alert-info" role="alert">
+  <h1>
+    <a href="/employeeDashboard">Manage Employee</a>
+  </h1>
+</div>
+</body>
+<%- include('./partials/footer.ejs') %>
+
+<script>
+    $(document).ready(function(){
+        new DataTable('#adminDash');
+    })
+</script>

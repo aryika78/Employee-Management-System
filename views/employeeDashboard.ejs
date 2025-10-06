@@ -1,0 +1,53 @@
+<%- include('./partials/header.ejs') %>
+<div class="alert alert-info" role="alert">
+  <h1>
+    <span style="color: darkblue;">
+        <i class="fa-solid fa-users"></i>
+    </span>
+     Manage Employee Dashboard
+  <span style="margin-left: 400px;">
+    <a href="/adminDashboard">
+      <i class="fas fa-angle-double-left"></i>Back
+    </a>
+  </span>
+  </h1>
+</div>
+
+<div>
+  <a class="btn btn-primary mb-2 mt-2" style="margin-left: 25px;" href="/addEmployee">
+    Add new Employee
+  </a>
+  </div>
+  <!-- <div>
+  <a class="btn btn-primary mb-2 mt-2" style="margin-left: 25px;" href="/updateEmployee">
+    Update Employee
+  </a>
+</div> -->
+<div class="container">
+  <div class="row">
+    <table id="empTable" class="display">
+        <thead>
+            <tr>
+              <th>Sr. No</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Image</th>
+                <th style="text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%- include('./partials/showemployees.ejs') %>
+        </tbody>
+</table>
+</div>
+</div>
+
+
+<%- include('./partials/footer.ejs') %>
+<script>
+    $(document).ready(function(){
+      new DataTable('#empTable');
+    })
+</script>
