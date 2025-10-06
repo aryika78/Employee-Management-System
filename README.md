@@ -24,10 +24,9 @@ A web-based **Employee Management System** built with **Node.js**, **Express.js*
 ## 🚀 How to Run Locally
 
 ### 1. Clone the Repository
-git clone https://github.com/<your-username>/Employee-Management-System.git
-cd Employee-Management-System
+- git clone https://github.com/aryika78/Employee-Management-System.git
+- cd Employee-Management-System
 ### 2. Install Dependencies
-Copy code
 npm install
 ### 3. Setup Database
 Ensure MongoDB is running locally.
@@ -35,6 +34,6 @@ Ensure MongoDB is running locally.
 Update the connection URI in config.js (or wherever your DB config is).
 
 ### 4. Start the App
-Copy code
+
 npm start
 Open in browser: http://localhost:3000
